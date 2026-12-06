@@ -1,75 +1,38 @@
 <canvas #confettiCanvas class="confetti-canvas"></canvas>
 
-<!-- Floating Balloons -->
+<!-- Belon Terapung -->
 <div class="balloon-layer" aria-hidden="true">
   @for (balloon of balloons(); track balloon.id) {
   @if (!balloon.popped) {
   <button type="button" class="balloon" [style.left.%]="balloon.left" [style.backgroundColor]="balloon.color"
-    [style.animationDuration.s]="balloon.speed" (click)="popBalloon(balloon.id)" title="Pop balloon!"></button>
+    [style.animationDuration.s]="balloon.speed" (click)="popBalloon(balloon.id)" title="Pecahkan belon!"></button>
   }
   }
 </div>
 
-<!-- Top Navigation / Controls -->
+<!-- Bar Atas -->
 <header class="top-bar">
-  <div class="brand">🎂 Birthday Edition</div>
+  <div class="brand">🎂 Istimewa Hari Lahir</div>
   <div class="actions">
-    <button type="button" class="btn btn-outline" (click)="showCustomize.set(!showCustomize())">
-      {{ showCustomize() ? 'Close Editor' : '✨ Personalize' }}
-    </button>
     <button type="button" class="btn btn-primary" (click)="launchConfetti(120)">
-      🎉 Celebrate
+      🎉 Raikan
     </button>
   </div>
 </header>
 
-<!-- Personalization Drawer -->
-@if (showCustomize()) {
-<section class="customizer-card">
-  <h3>Customize This Card</h3>
-  <div class="form-grid">
-    <label>
-      Recipient Name
-      <input type="text" [ngModel]="recipientName()" (ngModelChange)="recipientName.set($event)" />
-    </label>
-    <label>
-      Turning Age
-      <input type="number" [ngModel]="age()" (ngModelChange)="age.set($event)" />
-    </label>
-    <label>
-      From
-      <input type="text" [ngModel]="senderName()" (ngModelChange)="senderName.set($event)" />
-    </label>
-    <label class="full-width">
-      Birthday Wish Message
-      <textarea rows="3" [ngModel]="wishMessage()" (ngModelChange)="wishMessage.set($event)"></textarea>
-    </label>
-  </div>
-
-  <div class="theme-picker">
-    <span>Color Theme:</span>
-    @for (theme of themes; track theme.name) {
-    <button type="button" class="theme-dot" [style.background]="theme.primary"
-      [class.active]="activeTheme().name === theme.name" (click)="applyTheme(theme)" [title]="theme.name"></button>
-    }
-  </div>
-</section>
-}
-
-<!-- Main Hero Section -->
+<!-- Kandungan Utama -->
 <main class="container">
   <section class="hero-card">
-    <span class="badge">Level {{ age() }} Unlocked ✨</span>
-    <h1>Happy Birthday, <span class="highlight">{{ recipientName() }}</span>!</h1>
+    <h1>Selamat Hari Lahir, <span class="highlight">{{ recipientName() }}</span>!</h1>
     <p class="wish-text">{{ wishMessage() }}</p>
-    <p class="sender-tag">— With warmest wishes, <strong>{{ senderName() }}</strong></p>
+    <p class="sender-tag">— Ikhlas daripada, <strong>{{ senderName() }}</strong></p>
 
-    <!-- Interactive Cake -->
+    <!-- Kek Interaktif -->
     <div class="cake-stage">
       <div class="candles-row">
         @for (candle of candles(); track candle.id) {
         <button type="button" class="candle" (click)="toggleCandle(candle.id)"
-          [attr.aria-label]="candle.lit ? 'Blow out candle' : 'Relight candle'">
+          [attr.aria-label]="candle.lit ? 'Tiup lilin' : 'Nyalakan semula lilin'">
           @if (candle.lit) {
           <span class="flame"></span>
           }
@@ -80,7 +43,7 @@
       </div>
       <div class="cake-top"></div>
       <div class="cake-body">
-        <span>Make a Wish!</span>
+        <span>Buat Hajat!</span>
       </div>
       <div class="cake-plate"></div>
     </div>
@@ -88,29 +51,33 @@
     <div class="cake-controls">
       @if (!allCandlesOut()) {
       <button type="button" class="btn btn-primary" (click)="blowOutAllCandles()">
-        💨 Blow Out All Candles
+        💨 Tiup Semua Lilin
       </button>
       } @else {
       <div class="wish-granted">
-        <p>🌟 Wish made! May everything you wished for come true!</p>
+        <p>🌟 Hajat telah dibuat! Semoga segala impian menjadi kenyataan!</p>
         <button type="button" class="btn btn-outline" (click)="relightCandles()">
-          🔥 Relight Candles
+          🔥 Nyalakan Semula Lilin
         </button>
       </div>
       }
     </div>
   </section>
 
-  <!-- Memory & Highlights Grid -->
+  <!-- Galeri Gambar -->
   <section class="memories-section">
-    <h2>Cheers to You</h2>
+    <h2>Kenangan & Detik Indah</h2>
     <div class="cards-grid">
-      @for (card of memories; track card.title) {
-      <article class="memory-card">
-        <span class="tag">{{ card.tag }}</span>
-        <div class="emoji">{{ card.emoji }}</div>
-        <h3>{{ card.title }}</h3>
-        <p>{{ card.caption }}</p>
+      @for (card of photos; track card.image) {
+      <article class="memory-card photo-card">
+        <div class="photo-wrapper">
+          <img [src]="card.image" [alt]="card.title" loading="lazy" />
+        </div>
+        <div class="photo-body">
+          <span class="tag">{{ card.tag }}</span>
+          <h3>{{ card.title }}</h3>
+          <p>{{ card.caption }}</p>
+        </div>
       </article>
       }
     </div>

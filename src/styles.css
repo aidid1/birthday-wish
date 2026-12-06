@@ -20,7 +20,6 @@ body {
     color: var(--text-main);
     min-height: 100vh;
     overflow-x: hidden;
-    transition: background 0.5s ease;
 }
 
 h1,

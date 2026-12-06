@@ -1,6 +1,5 @@
 import { Component, ElementRef, OnDestroy, OnInit, ViewChild, computed, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
 
 interface Candle {
   id: number;
@@ -15,74 +14,31 @@ interface Balloon {
   popped: boolean;
 }
 
-interface MemoryCard {
-  emoji: string;
+interface PhotoCard {
+  image: string;
   title: string;
   caption: string;
   tag: string;
 }
 
-interface ThemeOption {
-  name: string;
-  primary: string;
-  primaryDark: string;
-  accent: string;
-  gradient: string;
-}
-
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
 export class AppComponent implements OnInit, OnDestroy {
   @ViewChild('confettiCanvas', { static: true }) canvasRef!: ElementRef<HTMLCanvasElement>;
 
-  // Personalization State
-  recipientName = signal('Bestie');
-  age = signal(23);
-  senderName = signal('Your Favorite Person');
+  // Tetapan Ucapan
+  recipientName = signal('Jasmin');
+  senderName = signal('Paksu yang hensem');
   wishMessage = signal(
-    'Wishing you a year packed with bold adventures, late-night laughs, good health, and every milestone you have been working toward. Keep shining!'
+    'Semoga tahun ini dipenuhi dengan kenangan indah, kesihatan yang baik, rezeki yang melimpah, dan segala impian yang diusahakan tercapai. Terus bersinar!'
   );
-  showCustomize = signal(false);
 
-  // Themes
-  themes: ThemeOption[] = [
-    {
-      name: 'Berry Bliss',
-      primary: '#ff4d79',
-      primaryDark: '#e03561',
-      accent: '#ffb703',
-      gradient: 'linear-gradient(135deg, #fff0f5 0%, #ffe4e9 50%, #ffd6e0 100%)'
-    },
-    {
-      name: 'Golden Sunset',
-      primary: '#f97316',
-      primaryDark: '#ea580c',
-      accent: '#facc15',
-      gradient: 'linear-gradient(135deg, #fffbeb 0%, #fef3c7 50%, #fde68a 100%)'
-    },
-    {
-      name: 'Ocean Breeze',
-      primary: '#0ea5e9',
-      primaryDark: '#0284c7',
-      accent: '#38bdf8',
-      gradient: 'linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #bae6fd 100%)'
-    },
-    {
-      name: 'Royal Violet',
-      primary: '#8b5cf6',
-      primaryDark: '#7c3aed',
-      accent: '#f472b6',
-      gradient: 'linear-gradient(135deg, #f5f3ff 0%, #ede9fe 50%, #ddd6fe 100%)'
-    }
-  ];
-  activeTheme = signal<ThemeOption>(this.themes[0]);
-
-  // Interactive Cake Candles
+  // Lilin Kek Interaktif
   candles = signal<Candle[]>([
     { id: 1, lit: true },
     { id: 2, lit: true },
@@ -92,32 +48,32 @@ export class AppComponent implements OnInit, OnDestroy {
   ]);
   allCandlesOut = computed(() => this.candles().every(c => !c.lit));
 
-  // Floating Balloons
+  // Belon Terapung
   balloons = signal<Balloon[]>([]);
 
-  // Memory Cards
-  memories: MemoryCard[] = [
+  // Galeri Gambar Jasmin (Tukar nama fail & kapsyen mengikut gambar anda)
+  photos: PhotoCard[] = [
     {
-      emoji: '🚀',
-      title: 'Unstoppable Energy',
-      caption: 'Here is to conquering big goals and turning ambitious ideas into reality.',
-      tag: 'Chapter Next'
+      image: 'images/jasmin-1.jpg',
+      title: 'Senyuman Manis',
+      caption: 'Semoga sentiasa ceria dan bahagia setiap hari.',
+      tag: 'Kenangan Indah'
     },
     {
-      emoji: '🍜',
-      title: 'Good Food & Late Nights',
-      caption: 'May your favorite food spots always have an open table and zero wait time.',
-      tag: 'Core Memories'
+      image: 'images/jasmin-2.jpg',
+      title: 'Terus Maju Jaya',
+      caption: 'Semoga segala impian dan cita-cita tercapai dengan cemerlang.',
+      tag: 'Doa Terbaik'
     },
     {
-      emoji: '🎮',
-      title: 'Endless Wins',
-      caption: 'Wishing you top-tier luck, clutch moments, and stress-free weekends.',
-      tag: 'Good Vibes'
+      image: 'images/jasmin-3.jpg',
+      title: 'Sentiasa Bersinar',
+      caption: 'Hari istimewa untuk insan yang sentiasa menceriakan suasana.',
+      tag: 'Istimewa'
     }
   ];
 
-  // Confetti Engine
+  // Enjin Konfeti
   private particles: Array<{
     x: number;
     y: number;
@@ -140,15 +96,6 @@ export class AppComponent implements OnInit, OnDestroy {
     if (this.animationFrameId !== null) {
       cancelAnimationFrame(this.animationFrameId);
     }
-  }
-
-  applyTheme(theme: ThemeOption): void {
-    this.activeTheme.set(theme);
-    const root = document.documentElement;
-    root.style.setProperty('--primary', theme.primary);
-    root.style.setProperty('--primary-dark', theme.primaryDark);
-    root.style.setProperty('--accent', theme.accent);
-    root.style.setProperty('--bg-gradient', theme.gradient);
   }
 
   toggleCandle(id: number): void {
